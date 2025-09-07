@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register</title>
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #6e8efb, #a777e3);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .register-container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 450px;
+    }
+
+    .form-control:focus {
+      box-shadow: none;
+      border-color: #6e8efb;
+    }
+
+    .btn-primary {
+      background-color: #6e8efb;
+      border-color: #6e8efb;
+    }
+
+    .btn-primary:hover {
+      background-color: #5a78d1;
+      border-color: #5a78d1;
+    }
+
+    @media (max-width: 576px) {
+      .register-container {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="register-container">
+    <h3 class="text-center mb-4">Create Account</h3>
+    <form action="/register" method="POST" onsubmit="return validateRegister();">
+      <div class="mb-3">
+        <label for="fullname" class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="fullname" placeholder="Enter full name" name="name" required>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email address</label>
+        <input type="email" class="form-control" id="email" placeholder="Enter email" name="email"  required>
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" placeholder="Create password"  name="password"  required>
+      </div>
+      <div class="mb-3">
+        <label for="confirm-password" class="form-label">Confirm Password</label>
+        <input type="password" class="form-control" id="confirm-password" placeholder="Confirm password"  name="cpassword" required>
+      </div>
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary">Register</button>
+      </div>
+    </form>
+    <div class="mt-3 text-center">
+      <small>Already have an account? <a href="/">Login</a></small>
+    </div>
+  </div>
+
+  <!-- Optional JavaScript for basic validation -->
+  <!-- <script>
+    function validateRegister() {
+      const fullname = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const confirmPassword = document.getElementById('confirm-password').value.trim();
+
+      if (!fullname || !email || !password || !confirmPassword) {
+        alert("Please fill in all fields.");
+        return false;
+      }
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match.");
+        return false;
+      }
+
+      // For demonstration purposes only
+      alert("Registration submitted (not connected to backend)");
+      return false; // Prevent actual form submission
+    }
+  </script> -->
+
+</body>
+</html>
